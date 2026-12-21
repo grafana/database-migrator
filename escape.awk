@@ -7,6 +7,9 @@
     middle = matches[2]
     values = matches[3]
 
+    # Preserve backslashes in values without changing quoted identifiers.
+    gsub(/\\/, "\\\\\\\\", values)
+
     # strip all quotes from columns and create an array of column
     # names
     gsub(/"/, "", middle)
